@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: black;
+  background-color: white;
+}
+
+main {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:root {
+  --container-height: 18rem;
+  --container-width: 90%;
+  --radius: 24px;
+  --cutout-height: 4rem;
+  --cutout-width: 8rem;
+  --maincolor: rebeccapurple;
+  --cutoutcolor: white;
+}
+
+.container {
+  width: var(--container-width);
+  height: var(--container-height);
+  background-color: var(--maincolor);
+  border-radius: var(--radius);
+  position: relative;
+}
+
+.cutout {
+  display: grid;
+  background-color: var(--cutoutcolor);
+  width: var(--cutout-width);
+  height: var(--cutout-height);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-top-left-radius: var(--radius);
+}
+
+.cutout::after,
+.cutout::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--radius) * -1);
+  width: var(--radius);
+  height: var(--radius);
+}
+
+.cutout::after {
+  border-radius: 0 0 100% 0;
+  background-color: var(--maincolor);
+  box-shadow: var(--cutout-width) calc(var(--cutout-height) * -1)
+    var(--maincolor);
+}
+
+.cutout::before {
+  background-color: var(--cutoutcolor);
+  box-shadow: var(--cutout-width) calc(var(--cutout-height) * -1)
+    var(--cutoutcolor);
+}
+
+.cutout-content {
+  place-self: center;
+}
